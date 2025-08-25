@@ -1,0 +1,23 @@
+{
+  "source": {
+    "region": "sa-east-1",
+    "table": "test-script-transfer-dev",
+    "credentials": {
+      "accessKeyId": "",
+      "secretAccessKey": "",
+      "sessionToken": ""
+    }
+  },
+  "target": {
+    "region": "sa-east-1",
+    "table": "test-script-transfer-hom",
+    "credentials": {
+      "accessKeyId": "",
+      "secretAccessKey": "",
+      "sessionToken": ""
+    }
+  },
+  "specificRegisters": true,
+  "registerList": ["2"],
+  "batchSize": 25
+}
