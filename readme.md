@@ -1,21 +1,21 @@
 # DynamoDB Table Transfer Script
 
-Este projeto é um script em **Node.js** para transferir registros entre duas tabelas DynamoDB (source → target). O comportamento é configurado pelo arquivo `config.json`.
+This project is a **Node.js** script to transfer records between two DynamoDB tables (source → target). The behavior is configured by the `config.json` file.
 
-## Pré-requisitos
+## Prerequisites
 
-* Node.js instalado (>= 14.x recomendado)
-* Credenciais AWS válidas com permissão de leitura na tabela de origem e escrita na tabela de destino
+* Node.js installed (>= 14.x recommended)
+* Valid AWS credentials with read permission on the source table and write permission on the target table
 
-## Configuração
+## Configuration
 
-O arquivo `config.json` define como a transferência será executada:
+The `config.json` file defines how the transfer will be executed:
 
 ```json
 {
   "source": {
     "region": "sa-east-1",
-    "table": "test-script-transfer-dev",
+    "table": "ivr-prompts-stage-a33",
     "credentials": {
       "accessKeyId": "",
       "secretAccessKey": "",
@@ -24,7 +24,7 @@ O arquivo `config.json` define como a transferência será executada:
   },
   "target": {
     "region": "sa-east-1",
-    "table": "test-script-transfer-hom",
+    "table": "ivr-prompts-prod-a34",
     "credentials": {
       "accessKeyId": "",
       "secretAccessKey": "",
@@ -32,36 +32,57 @@ O arquivo `config.json` define como a transferência será executada:
     }
   },
   "specificRegisters": true,
-  "registerList": ["2"],
+  "registerPartitionKey": "id",
+  "registerSortKey": "promptId",
+  "registerList": [
+    {
+      "partitionKey": "0",
+      "sortKey": "routePrompt2"
+    },
+    {
+      "partitionKey": "0",
+      "sortKey": "recoverInvoicePostPaid2Prompt"
+    },
+    {
+      "partitionKey": "0",
+      "sortKey": "registerInMidirectv2Prompt"
+    }
+  ],
   "batchSize": 25
 }
 ```
 
-### Campos do `config.json`:
+### `config.json` Fields:
 
 * **source / target**
-  * `region`: Região AWS da tabela
-  * `table`: Nome da tabela DynamoDB
-  * `credentials`: Credenciais AWS (se estiver usando `aws configure`, pode deixar vazio)
+  * `region`: AWS region of the table
+  * `table`: DynamoDB table name
+  * `credentials`: AWS credentials (can be left empty if using `aws configure`)
 
 * **specificRegisters**
-  * `true`: Transfere apenas registros específicos da `registerList`
-  * `false`: Transfere todos os registros da tabela
+  * `true`: Transfers only specific records from `registerList`
+  * `false`: Transfers all records from the table
 
-* **registerList**: Lista de chaves (partition keys) a serem transferidas (quando `specificRegisters = true`)
+* **registerPartitionKey**: Name of the attribute that serves as partition key in the table
 
-* **batchSize**: Número máximo de registros por batch no `batchWrite` (máx. 25)
+* **registerSortKey**: Name of the attribute that serves as sort key in the table (optional - only include if the table has a sort key)
 
-## Como rodar
+* **registerList**: List of records to be transferred (when `specificRegisters = true`). Each object must contain:
+  * `partitionKey`: Value of the record's partition key
+  * `sortKey`: Value of the record's sort key (optional - only include if the table has a sort key)
 
-1. Instale dependências:
+* **batchSize**: Maximum number of records per batch in `batchWrite` (max. 25)
+
+## How to Run
+
+1. Install dependencies:
    ```bash
    npm install
    ```
 
-2. Configure o `config.json` com os dados da sua tabela e credenciais
+2. Configure the `config.json` with your table data and credentials
 
-3. Execute a transferência:
+3. Execute the transfer:
    ```bash
    node transferDynamo.js
    ```

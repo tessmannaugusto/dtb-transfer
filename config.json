@@ -1,7 +1,7 @@
 {
   "source": {
     "region": "sa-east-1",
-    "table": "test-script-transfer-dev",
+    "table": "ivr-prompts-stage-a33",
     "credentials": {
       "accessKeyId": "",
       "secretAccessKey": "",
@@ -10,7 +10,7 @@
   },
   "target": {
     "region": "sa-east-1",
-    "table": "test-script-transfer-hom",
+    "table": "ivr-prompts-prod-a34",
     "credentials": {
       "accessKeyId": "",
       "secretAccessKey": "",
@@ -18,6 +18,45 @@
     }
   },
   "specificRegisters": true,
-  "registerList": ["2"],
+  "registerPartitionKey": "id",
+  "registerSortKey": "promptId",
+  "registerList": [
+    {
+      "partitionKey": "0",
+      "sortKey": "routePrompt2"
+    },
+    {
+      "partitionKey": "0",
+      "sortKey": "recoverInvoicePostPaid2Prompt"
+    },
+    {
+      "partitionKey": "0",
+      "sortKey": "registerInMidirectv2Prompt"
+    },
+    {
+      "partitionKey": "0",
+      "sortKey": "sendInvoice2Prompt"
+    },
+    {
+      "partitionKey": "0",
+      "sortKey": "manageDirectDebitPaymentPostPaid2Prompt"
+    },
+    {
+      "partitionKey": "0",
+      "sortKey": "proactiveAgent2Prompt"
+    },
+    {
+      "partitionKey": "0",
+      "sortKey": "authenticate2Prompt"
+    },
+    {
+      "partitionKey": "0",
+      "sortKey": "knowledgeBase2Prompt"
+    },
+    {
+      "partitionKey": "0",
+      "sortKey": "persona2Prompt"
+    }
+  ],
   "batchSize": 25
 }

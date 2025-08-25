@@ -30,8 +30,9 @@ async function getSpecificItems(registers = []) {
     const params = {
       TableName: config.source.table,
       Key: {
-        id: register,
-      },
+        [config.registerPartitionKey]: register.partitionKey,
+        ...(config.registerSortKey ? { [config.registerSortKey]: register.sortKey } : {})
+      }
     };
     console.log(params)
     const response = await sourceDynamoTable.get(params).promise();
